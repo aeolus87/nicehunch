@@ -142,7 +142,7 @@ export default function App() {
           {!collapsed && (
             <span>
               {sample ? 'Acme Growth' : 'My workspace'}
-              <small>{sample ? 'Sample reports' : 'Workspace reports'}　⌄</small>
+              <small>{sample ? 'Sample reports' : 'Workspace reports'} ⌄</small>
             </span>
           )}
         </button>

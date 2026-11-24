@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main, development]
 
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -36,3 +42,12 @@ jobs:
       - run: pnpm exec playwright install chromium --with-deps
 
       - run: pnpm test:e2e
+
+      - name: Verify running API and browser workflows
+        run: |
+          BRIEFAVANE_DB=:memory: node apps/server/dist/index.js &
+          trap 'kill "$!"' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused http://127.0.0.1:4173/api/health
+          node tests/briefavane-api.mjs
+          node tests/briefavane-smoke.mjs
+          node tests/workspace-setup.mjs

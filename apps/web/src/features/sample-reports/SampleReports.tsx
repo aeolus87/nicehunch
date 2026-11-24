@@ -78,7 +78,7 @@ export function SampleReports({ overview, go }: { overview: boolean; go: (s: str
               <Scope value={v} key={v} />
             ),
           )}
-          {idx === 1 && <button onClick={exportCsv}>↓　Export CSV</button>}
+          {idx === 1 && <button onClick={exportCsv}>↓ Export CSV</button>}
         </div>
       )}
       <div className="sample-metrics">
@@ -90,8 +90,8 @@ export function SampleReports({ overview, go }: { overview: boolean; go: (s: str
               {idx === 0 && <em>{note}</em>}
               {idx === 2 && (
                 <aside>
-                  <span>●　{note} inbox-synced</span>
-                  <span>●　{manual} manually logged</span>
+                  <span>● {note} inbox-synced</span>
+                  <span>● {manual} manually logged</span>
                 </aside>
               )}
             </div>
