@@ -1,0 +1,96 @@
+.setup-page {
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: 24px;
+}
+.setup-card {
+  width: min(100%, 700px);
+  margin: auto;
+  background: white;
+  border: 1px solid #d9e2e8;
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 38px);
+}
+.setup-card header,
+.setup-actions,
+.goal-types {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.setup-card header {
+  justify-content: space-between;
+  color: #465569;
+  font-size: 14px;
+}
+.setup-card h1 {
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 540;
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+.setup-card fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.setup-card label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+}
+.setup-card textarea,
+.setup-card input,
+.setup-card select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #c9d6dd;
+  border-radius: 7px;
+  background: white;
+  color: #0f172a;
+}
+.setup-card textarea {
+  min-height: 95px;
+}
+.setup-actions,
+.goal-types {
+  margin: 14px 0;
+}
+.goal-types [aria-pressed='true'] {
+  background: #dbf7e9;
+  border-color: #07865e;
+}
+.setup-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.setup-card blockquote {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 2px solid #10b981;
+  color: #405064;
+}
+.setup-card .setup-coverage {
+  font-size: 14px;
+  color: #405064;
+  margin: 18px 0;
+}
+.setup-entry {
+  margin-top: 16px;
+}
+.setup-card .setup-question {
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .setup-page {
+    min-height: 85dvh;
+    padding: 12px;
+  }
+  .setup-fields {
+    grid-template-columns: 1fr;
+  }
+}
