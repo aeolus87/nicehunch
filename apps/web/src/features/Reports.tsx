@@ -1,3 +1,4 @@
+import { Select } from '../components/Controls'
 import { useState } from 'react'
 import { downloadLeads, type Lead, type Workspace } from './api'
 import { Funnel, Plot } from './ReportCharts'
@@ -65,7 +66,7 @@ function Ledger({
             {!rows.length && (
               <tr>
                 <td colSpan={headers.length} className="empty">
-                  Activity will appear here as you use Briefavane.
+                  Activity will appear here as you use NiceHunch.
                 </td>
               </tr>
             )}
@@ -186,10 +187,10 @@ export function Reports({ workspace, leads, overview, onGo, initialTab, embedded
         ? 'Research reports'
         : 'Reports'
   const dateControl = (
-    <select aria-label="Date range" value={range} onChange={(e) => setRange(e.target.value)}>
+    <Select aria-label="Date range" value={range} onValueChange={(value) => setRange(value)}>
       <option value="30">Last 30 days</option>
       <option value="7">Last 7 days</option>
-    </select>
+    </Select>
   )
   return (
     <div className="reports-view">
@@ -208,6 +209,7 @@ export function Reports({ workspace, leads, overview, onGo, initialTab, embedded
           {['Research', 'Outreach', 'Usage & cost'].map((value) => (
             <button
               key={value}
+              aria-pressed={tab === value}
               className={tab === value ? 'current' : ''}
               onClick={() => setTab(value)}
             >
@@ -219,32 +221,32 @@ export function Reports({ workspace, leads, overview, onGo, initialTab, embedded
       {!overview && !usage && (
         <div className="toolbar report-filters">
           {dateControl}
-          <select aria-label="Market" value={market} onChange={(e) => setMarket(e.target.value)}>
+          <Select aria-label="Market" value={market} onValueChange={(value) => setMarket(value)}>
             <option value="">All markets</option>
             {markets.map((m) => (
               <option key={m}>{m}</option>
             ))}
-          </select>
-          <select
+          </Select>
+          <Select
             aria-label="Industry"
             value={industry}
-            onChange={(e) => setIndustry(e.target.value)}
+            onValueChange={(value) => setIndustry(value)}
           >
             <option value="">All industries</option>
             {industries.map((i) => (
               <option key={i}>{i}</option>
             ))}
-          </select>
+          </Select>
           {isOutreach && (
-            <select
+            <Select
               aria-label="Published contact channel"
               value={channel}
-              onChange={(e) => setChannel(e.target.value)}
+              onValueChange={(value) => setChannel(value)}
             >
               <option value="">All contacts</option>
               <option value="email">Public email</option>
               <option value="phone">Public phone</option>
-            </select>
+            </Select>
           )}
           {!isOutreach && (
             <button
@@ -331,7 +333,7 @@ export function Reports({ workspace, leads, overview, onGo, initialTab, embedded
                 .slice(0, 4)
                 .map((w) => [
                   w.prompt,
-                  w.leadIds.length,
+                  w.discussions?.length ?? w.leadIds.length,
                   w.newCount,
                   new Date(w.date).toLocaleDateString(),
                 ])}

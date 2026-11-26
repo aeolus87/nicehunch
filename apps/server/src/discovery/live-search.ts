@@ -1,14 +1,19 @@
 import type { Lead } from '../leads/lead.model.js'
+import { directoryWebsite } from './clinic-listing.js'
 import { discover } from './directory.js'
 import { checkClinic } from './contact.js'
 
 export function isPilot(prompt: string) {
   return /\bsydney\b/i.test(prompt) && /dent(al|ist)/i.test(prompt) && /\bemails?\b/i.test(prompt)
 }
+const implantRequirement =
+  /\b(?:(?:that|which) (?:offer|provide)|offering|providing|with) (?:dental )?implants\b/i
+
 export function supportedPilot(prompt: string) {
   return (
     isPilot(prompt) &&
     !prompt
+      .replace(implantRequirement, ' ')
       .toLowerCase()
       .replace(/\d+|[^a-z\s]/g, ' ')
       .split(/\s+/)
@@ -45,6 +50,10 @@ export function supportedPilot(prompt: string) {
             'published',
             'business',
             'contact',
+            'both',
+            'phone',
+            'numbers',
+            'number',
             'email',
             'emails',
             'addresses',
@@ -56,7 +65,7 @@ export function supportedPilot(prompt: string) {
       )
   )
 }
-export async function scan(directory = discover, check = checkClinic) {
+export async function scan(directory = discover, check = checkClinic, recover = directoryWebsite) {
   const signal = AbortSignal.timeout(105000)
   const { scope, candidates } = await directory(signal)
   const sites = new Set<string>(),
@@ -73,31 +82,49 @@ export async function scan(directory = discover, check = checkClinic) {
       continue
     }
   }
-  const rows: Lead[] = [],
-    emails = new Set<string>()
+  const listed = queue.length
+  const missing = candidates.filter((c) => !c.site)
+  queue.push(...missing.filter((c) => c.suburb))
+  let recovered = 0
+  const emails = new Map<string, Lead>()
   let next = 0,
     attempted = 0,
     unavailable = 0
   async function worker() {
     while (next < Math.min(queue.length, 20) && !signal.aborted) {
       const c = queue[next++]
-      attempted++
       try {
+        let site = c.site
+        if (!site && c.suburb) {
+          const listing = await recover(
+            c.name,
+            c.suburb,
+            AbortSignal.any([signal, AbortSignal.timeout(7500)]),
+          ).catch(() => undefined)
+          site = listing?.site
+          if (site) recovered++
+        }
+        if (!site) continue
+        attempted++
         const proof = await check(
           c.name,
-          c.site!,
+          site,
           AbortSignal.any([signal, AbortSignal.timeout(26000)]),
         )
-        if (proof && !emails.has(proof.email)) {
-          emails.add(proof.email)
-          rows.push({
+        if (proof) {
+          const prior = emails.get(proof.email)
+          if (prior && (prior.implantSource || !proof.implantSource)) continue
+          emails.set(proof.email, {
             id: c.id,
             name: c.name,
             market: 'Sydney, AU',
             kind: 'Dental clinic',
             address: c.address,
             email: proof.email,
+            phone: proof.phone,
             source: proof.source,
+            socials: proof.socials,
+            implantSource: proof.implantSource,
             checked: new Date().toISOString(),
             directory: c.directory,
             signal:
@@ -115,8 +142,10 @@ export async function scan(directory = discover, check = checkClinic) {
     screened: candidates.length,
     attempted,
     unavailable,
-    listedWebsites: queue.length,
-    rows: rows.sort((a, b) => a.name.localeCompare(b.name)),
+    listedWebsites: listed + recovered,
+    missingWebsites: missing.length - recovered,
+    recoveredWebsites: recovered + queue.filter((candidate) => candidate.recoveredSite).length,
+    rows: [...emails.values()].sort((a, b) => a.name.localeCompare(b.name)),
     checkedAt: new Date().toISOString(),
   }
 }
@@ -134,13 +163,32 @@ export async function liveSearch(prompt: string) {
         pending = undefined
       })
   const data = cached ? cache!.data : await pending!
+  return qualifyResults(data, prompt, cached)
+}
+
+export function qualifyResults(
+  data: Awaited<ReturnType<typeof scan>>,
+  prompt: string,
+  cached: boolean,
+) {
+  const requiresImplants = implantRequirement.test(prompt)
+  const requiresPhone = /\bphone\b/i.test(prompt)
+  const matches = data.rows.filter(
+    (lead) => (!requiresImplants || lead.implantSource) && (!requiresPhone || lead.phone),
+  )
   const count = Math.max(1, Math.min(100, Number(prompt.match(/\b(\d+)\b/)?.[1] ?? 50)))
   return {
     ...data,
     mode: 'live' as const,
     cached,
-    rows: data.rows.slice(0, count),
-    criteria: { market: 'Sydney', category: 'Dental clinic', contact: 'Email' },
+    rows: matches.slice(0, count),
+    requested: /\b\d+\b/.test(prompt) ? count : undefined,
+    service: requiresImplants ? 'Dental implants' : undefined,
+    criteria: {
+      market: 'Sydney',
+      category: 'Dental clinic',
+      contact: requiresPhone ? 'Email and phone' : 'Email',
+    },
     warnings: [] as string[],
   }
 }

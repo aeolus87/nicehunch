@@ -1,3 +1,4 @@
+import { requestedContact, meetsContact } from '@briefavane/core'
 import { published } from '../leads/catalog.js'
 import { openMap } from '../leads/osm-catalog.js'
 
@@ -21,6 +22,7 @@ const offerings = [
   { label: 'Pub', pattern: /\bpubs?\b/i },
 ]
 export function search(prompt: string) {
+  const contact = requestedContact(prompt)
   const market = ['Manchester', 'Sydney', 'Manila'].find((city) =>
     new RegExp('\\b' + city + '\\b', 'i').test(prompt),
   )
@@ -35,15 +37,18 @@ export function search(prompt: string) {
   const criteria = {
     market: market ?? '',
     category: category ?? '',
-    contact: /\bemail\b/i.test(prompt) ? 'Email' : /\bphone\b/i.test(prompt) ? 'Phone' : 'Any',
+    contact: contact
+      ? { both: 'Email and phone', either: 'Phone or email', phone: 'Phone', email: 'Email' }[
+          contact
+        ]
+      : 'Any',
   }
   const branches =
     market && category
       ? catalog.filter((row) => row.market.startsWith(market) && row.kind === category)
       : []
   const rows = branches.filter((row) => {
-    if (criteria.contact === 'Email' && !row.email) return false
-    if (criteria.contact === 'Phone' && !row.phone) return false
+    if (contact && !meetsContact(row, contact)) return false
     if (
       /phone booking|bookings? by phone|book by phone/i.test(prompt) &&
       row.id !== 'manchester-dental'
@@ -52,13 +57,27 @@ export function search(prompt: string) {
     return true
   })
   if (
-    /independent|hiring|funding|open now|revenue|employees|accepting new|without|only\b(?!.*\bemail\b)/i.test(
+    /implants?|independent|hiring|funding|open now|revenue|employees|accepting new|without|only\b(?!.*\bemail\b)/i.test(
       prompt,
     )
   ) {
     warnings.push(
       'Additional requirements need manual review. The preview can verify category, location and the supported contact criteria.',
     )
+  }
+  if (
+    !warnings.length &&
+    !prompt
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N} ]/gu, ' ')
+      .split(/\s+/)
+      .every((word) =>
+        /^(?:\d+|please|find|show|give|me|up|to|local|businesses|in|manchester|sydney|manila|dental|clinics?|dentists?|caf[eé]s?|coffee|shops?|restaurants?|hairdressers?|salons?|hotels?|pubs?|with|a|an|public|published|publicly|listed|business|email|address|phone|telephone|number|and|or|both|either|bookings?|by|book|that|accept|)$/.test(
+          word,
+        ),
+      )
+  ) {
+    warnings.push('This brief includes requirements outside the saved catalog.')
   }
   const limit = Number(prompt.match(/^\s*(?:find\s+)?(\d{1,3})\s/i)?.[1] ?? '50')
   return {

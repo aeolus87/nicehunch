@@ -1,4 +1,6 @@
 const paths: Record<string, string> = {
+  templates: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h6',
+  conversation: 'M4 4h16v12H9l-5 4z',
   overview: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1z',
   chat: 'M20.5 20.5 16 16 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
   leads:

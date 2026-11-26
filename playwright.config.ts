@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const port = process.env.BRIEFAVANE_E2E_PORT ?? '4173'
+const baseURL = 'http://127.0.0.1:' + port
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
@@ -10,7 +12,7 @@ export default defineConfig({
   timeout: 30_000,
 
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     launchOptions: { executablePath: process.env.BRIEFAVANE_CHROMIUM },
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -25,8 +27,8 @@ export default defineConfig({
 
   webServer: {
     command: 'pnpm build && node apps/server/dist/index.js',
-    env: { PORT: '4173', BRIEFAVANE_DB: ':memory:' },
-    url: 'http://127.0.0.1:4173/api/health',
+    env: { PORT: port, BRIEFAVANE_DB: ':memory:' },
+    url: baseURL + '/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

@@ -1,0 +1,426 @@
+.ui-modal {
+  padding: 0;
+  width: min(560px, calc(100vw - 28px));
+  max-height: 85dvh;
+  border: 1px solid #c6d4cb;
+  border-radius: 14px;
+  color: #182d26;
+  background: white;
+  box-shadow: 0 24px 80px #13291d44;
+}
+.ui-modal::backdrop {
+  background: #10231dc2;
+}
+.ui-modal > header {
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #dde5df;
+}
+.ui-modal h2 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.modal-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid #dae2dc;
+  background: #f8faf8;
+  font-size: 22px;
+  color: #30483e;
+}
+.modal-content {
+  padding: 4px 20px 20px;
+  overflow-wrap: anywhere;
+}
+.modal-content label {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.modal-content textarea {
+  min-height: 84px;
+  width: 100%;
+}
+.modal-content blockquote {
+  margin: 16px 0;
+  border-left: 3px solid #549c7c;
+  padding: 8px 12px;
+  background: #f2f7f4;
+}
+.modal-content hr {
+  border: 0;
+  border-top: 1px solid #dce5de;
+  margin: 20px 0;
+}
+.lead-row {
+  cursor: pointer;
+}
+.lead-row:hover,
+.lead-row:focus-within {
+  background: #eff6f1;
+}
+.lead-row input[type='checkbox'] {
+  accent-color: #205e47;
+  width: 17px;
+  height: 17px;
+}
+.sample-scope {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid #dce4dc;
+  border-radius: 6px;
+  color: #455a50;
+  font-size: 12px;
+}
+.chat-workspace {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: calc(100dvh - 56px);
+}
+.chat-workspace h1 {
+  margin: 0;
+  font:
+    500 32px Georgia,
+    serif;
+}
+.chat-workspace header small {
+  color: #526259;
+}
+.chat-stream {
+  flex: 1;
+}
+.chat-turn {
+  border-top: 1px solid #d5e0d9;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+}
+.chat-turn .question {
+  background: #e4f0e9;
+  color: #1c4834;
+  padding: 10px 14px;
+  border-radius: 10px;
+  width: fit-content;
+  margin: 0 0 8px auto;
+}
+.chat-turn .answer {
+  background: white;
+  padding: 10px;
+  border: 1px solid #dde6e0;
+  border-radius: 6px;
+}
+.chat-workspace {
+  width: min(100%, 900px);
+}
+.chat-workspace.chat-welcome {
+  justify-content: center;
+  gap: 22px;
+}
+.chat-welcome header {
+  text-align: center;
+}
+.chat-welcome header h1 {
+  line-height: 1.15;
+  font-family: inherit;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 450;
+  letter-spacing: -0.045em;
+  margin: 18px 0 6px;
+}
+.chat-welcome .chat-stream:empty {
+  display: none;
+}
+.chat-workspace form {
+  background: white;
+  border: 1px solid #d4dfda;
+  border-radius: 22px;
+  padding: 16px 18px;
+  box-shadow: 0 5px 22px #1233240c;
+  position: sticky;
+  bottom: 8px;
+}
+.chat-welcome form {
+  position: static;
+}
+.chat-workspace form label {
+  font-size: 0;
+  display: block;
+}
+.chat-workspace textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 6px;
+  border: 0;
+  font: inherit;
+  font-size: 16px;
+  resize: vertical;
+  background: transparent;
+}
+.chat-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chat-actions .toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.chat-workspace .chat-actions .secondary {
+  border: 0;
+  background: #edf3ef;
+  border-radius: 18px;
+}
+.chat-workspace .chat-actions .primary {
+  margin-inline-start: auto;
+  border-radius: 16px;
+  padding-inline: 18px;
+}
+@media (max-width: 560px) {
+  .chat-workspace.chat-welcome {
+    min-height: calc(100svh - 112px);
+  }
+  .chat-workspace .toolbar small {
+    flex-basis: 100%;
+  }
+  .chat-workspace .chat-actions button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 600px) {
+  .modal-close {
+    min-height: 44px;
+  }
+  .ui-modal {
+    max-height: 90dvh;
+  }
+  .modal-content {
+    padding-inline: 14px;
+  }
+}
+.selection-box {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.selection-box input {
+  width: 17px;
+  height: 17px;
+  accent-color: #205e47;
+  cursor: pointer;
+  margin: 0;
+}
+tr.lead-row:has(input:checked) {
+  background: #f0f6f2;
+}
+@media (pointer: coarse) {
+  .selection-box {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (forced-colors: none) {
+  .shell :is(button:not(.picker-trigger), a):focus-visible {
+    background-color: #d8ebe1;
+    color: #133e2a;
+  }
+  .shell :is(a, button):focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .shell .rail > a:focus-visible {
+    background-color: #38594c;
+    color: white;
+  }
+}
+/* A populated conversation uses its own scrolling transcript and compact composer. */
+.main:has(.chat-populated):has(> div:not([hidden]) .chat-populated) {
+  display: flex;
+  flex-direction: column;
+}
+.main > div:not([hidden]):has(> .chat-populated) {
+  flex: 1;
+  min-height: 0;
+}
+.chat-workspace.chat-populated {
+  height: 100%;
+  min-height: 0;
+  max-width: 1080px;
+  width: 100%;
+  padding: 14px clamp(12px, 3vw, 40px);
+  gap: 10px;
+}
+.chat-populated > header {
+  display: none;
+}
+.chat-populated .chat-stream {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chat-populated .chat-turn {
+  border: 0;
+  padding: 8px 2px 18px;
+  font-size: 14px;
+}
+.chat-populated .question {
+  padding: 6px 12px;
+}
+.reply-contacts {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  border-block: 1px solid #d8e1da;
+}
+.reply-contacts li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 4px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.reply-contacts li + li {
+  border-top: 1px solid #e3e9e5;
+}
+.reply-business {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 620;
+  font-size: inherit;
+  color: #233e32;
+}
+.reply-business:hover,
+.reply-contact a:hover {
+  text-decoration: underline;
+}
+.reply-contact {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #496055;
+}
+.reply-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+.reply-source {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.chat-populated form {
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 6px 8px;
+  box-shadow: none;
+}
+.chat-populated form label {
+  flex: 1;
+  min-width: 0;
+}
+.chat-populated textarea {
+  display: block;
+  min-height: 36px;
+  height: 36px;
+  max-height: 100px;
+  padding: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  resize: vertical;
+}
+.chat-populated .chat-actions .primary {
+  border-radius: 8px;
+}
+.evidence .reply-contacts li {
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+}
+.evidence .reply-contact {
+  grid-column: 1;
+  grid-row: auto;
+}
+.evidence .reply-source {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+@media (max-width: 650px) {
+  .reply-contacts li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+  }
+  .reply-contact {
+    grid-column: 1;
+  }
+  .reply-source {
+    grid-column: 2;
+    grid-row: 1/3;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+  }
+  .reply-business {
+    font-size: 14px;
+  }
+  .chat-populated textarea {
+    font-size: 16px;
+  }
+}
+.ui-modal .watch-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+  position: static;
+}
+.ui-modal .watch-editor label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.watch-editor p,
+.watch-editor > button {
+  grid-column: 1/-1;
+}
+.watch-editor > button {
+  justify-self: end;
+}
+.brief-quote {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .ui-modal .watch-editor {
+    grid-template-columns: 1fr;
+  }
+}

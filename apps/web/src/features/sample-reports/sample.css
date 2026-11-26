@@ -91,11 +91,11 @@
 }
 .sample-tabs button {
   padding: 12px 17px;
-  border-bottom: 3px solid transparent;
+  border-radius: 6px;
 }
 .sample-tabs button.on {
   color: #00875c;
-  border-color: #00a472;
+  background: #e5f2eb;
   font-weight: 700;
 }
 .sample-filters {
@@ -540,29 +540,6 @@
   text-align: right;
 }
 @media (min-width: 1000px) {
-  .shell:has(.sample):not(.collapsed) .rail {
-    width: 216px;
-    flex-basis: 216px;
-  }
-  .shell:has(.sample-2):not(.collapsed) .rail {
-    width: 192px;
-    flex-basis: 192px;
-  }
-  .shell:has(.sample-3):not(.collapsed) .rail {
-    width: 208px;
-    flex-basis: 208px;
-  }
-  .shell:has(.sample) .rail > a {
-    min-height: 42px;
-    font-size: 16px;
-  }
-  .shell:has(.sample) .rail-toggle {
-    opacity: 0;
-  }
-  .shell:has(.sample) .rail:hover .rail-toggle,
-  .shell:has(.sample) .rail-toggle:focus-visible {
-    opacity: 1;
-  }
   .sample-0 .overview-actions {
     min-height: 238px;
   }
@@ -730,5 +707,17 @@
   }
   .shell:has(.sample) .workspace-switch span {
     display: none;
+  }
+}
+@media (max-width: 420px) {
+  .sample .sample-tabs {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sample .sample-tabs button {
+    padding-inline: 8px;
+    min-height: 40px;
   }
 }

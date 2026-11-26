@@ -65,7 +65,7 @@ export function connectionRoutes(app: FastifyInstance) {
       return result({
         protocolVersion: versions.includes(requested) ? requested : versions[0],
         capabilities: { tools: {} },
-        serverInfo: { name: 'Briefavane preview', version: '0.1.0' },
+        serverInfo: { name: 'NiceHunch preview', version: '0.1.0' },
       })
     }
     if (call.method === 'ping') return result({})
@@ -75,7 +75,7 @@ export function connectionRoutes(app: FastifyInstance) {
           {
             name: 'read_saved_leads',
             description:
-              'Read the first 50 saved business leads and their source evidence in the connected Briefavane workspace.',
+              'Read the first 50 saved business leads and their source evidence in the connected NiceHunch workspace.',
             inputSchema: { type: 'object', properties: {}, additionalProperties: false },
           },
         ],

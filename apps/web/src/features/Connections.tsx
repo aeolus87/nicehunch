@@ -1,3 +1,5 @@
+import { ResearchEmailConnection } from './ResearchEmailConnection'
+import { EmailConnection } from './EmailConnection'
 import { useEffect, useState } from 'react'
 import { api } from './api'
 export function Connections() {
@@ -31,15 +33,24 @@ export function Connections() {
     <>
       <div className="page-heading">
         <div>
-          <h1>MCP Connections</h1>
-          <p>Give a compatible MCP client temporary access to saved leads and source evidence.</p>
+          <h1>Connections</h1>
+          <p>Manage your email provider and connected MCP clients.</p>
         </div>
       </div>
+      <a href="#account">Workspace account</a>
+      <EmailConnection />
+      <ResearchEmailConnection />
+      <h2>MCP clients</h2>
       {error && <p role="alert">{error}</p>}
-      <div className="report-grid">
+      <div className="report-grid connection-grid">
         {['Claude', 'Codex'].map((client) => (
           <section className="panel chart" key={client}>
-            <h2>{client}</h2>
+            <header>
+              <h2>{client}</h2>
+              <span className="tag">
+                {grants.some((g) => g.client === client) ? 'Connected' : 'No active key'}
+              </span>
+            </header>
             <p>Read saved leads and evidence · seven-day access</p>
             <button className="primary" disabled={busy} onClick={() => void change(client, false)}>
               {grants.some((g) => g.client === client) ? 'Rotate key' : 'Create key'}
@@ -57,7 +68,7 @@ export function Connections() {
         ))}
       </div>
       {token && (
-        <section className="panel chart">
+        <section className="panel chart connection-details">
           <h2>{token.client} connection details</h2>
           <p>
             Supply this URL and bearer key in a client that supports custom authorization. The key

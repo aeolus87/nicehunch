@@ -3,16 +3,29 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 const run = promisify(execFile)
-export async function fetchApproved(url: URL, limit: number, signal: AbortSignal) {
-  const headers = { 'User-Agent': 'BriefavaneResearch/0.1' }
+export async function fetchApproved(
+  url: URL,
+  limit: number,
+  signal: AbortSignal,
+  form?: URLSearchParams,
+  compressed = false,
+) {
+  const headers = { 'User-Agent': 'NiceHunchResearch/0.1' }
   if (process.env.BRIEFAVANE_PROXY_TRANSPORT !== 'curl')
-    return fetch(url, { signal, headers, redirect: 'manual' })
+    return fetch(url, {
+      signal,
+      headers,
+      redirect: 'manual',
+      method: form ? 'POST' : 'GET',
+      body: form,
+    })
   // Redirects are deliberately returned to the caller for origin validation.
   const { stdout } = await run(
     'curl',
     [
       '--disable',
       '--silent',
+      ...(compressed ? ['--compressed'] : []),
       '--show-error',
       '--proto',
       '=https',
@@ -22,6 +35,7 @@ export async function fetchApproved(url: URL, limit: number, signal: AbortSignal
       String(limit),
       '--user-agent',
       headers['User-Agent'],
+      ...(form ? ['--data', form.toString()] : []),
       '--write-out',
       '\n%{json}',
       '--',

@@ -3,13 +3,20 @@ import { inventory } from './search.services.js'
 
 import { workspaceId } from '../users/user.controller.js'
 import { getWorkspace } from '../users/user.repository.js'
-type Filter = 'all' | 'email' | 'phone'
+type Filter = 'all' | 'email' | 'phone' | 'both'
 type View = 'evidence' | 'compare'
 function rules(prompt: string): { filter: Filter; view: View } | null {
   if (!/email|phone|evidence|sources?|compare|contact|match|lead|business/i.test(prompt))
     return null
   return {
-    filter: /email/i.test(prompt) ? 'email' : /phone/i.test(prompt) ? 'phone' : 'all',
+    filter:
+      /email/i.test(prompt) && /phone/i.test(prompt) && !/\bor\b/i.test(prompt)
+        ? 'both'
+        : /email/i.test(prompt)
+          ? 'email'
+          : /phone/i.test(prompt)
+            ? 'phone'
+            : 'all',
     view: /compare/i.test(prompt) ? 'compare' : 'evidence',
   }
 }
@@ -32,7 +39,7 @@ async function interpret(prompt: string) {
           {
             role: 'system',
             content:
-              'Classify a business lead workspace question. Return JSON with filter (all, email, phone) and view (evidence, compare, unsupported). Use unsupported for requests outside viewing lead contacts and source evidence. Never generate prose.',
+              'Classify a business lead workspace question. Return JSON with filter (all, email, phone, both) and view (evidence, compare, unsupported). Use unsupported for requests outside viewing lead contacts and source evidence. Never generate prose.',
           },
           { role: 'user', content: prompt },
         ],
@@ -46,7 +53,7 @@ async function interpret(prompt: string) {
     }
     if (result.view === 'unsupported') return null
     if (
-      ['all', 'email', 'phone'].includes(result.filter) &&
+      ['all', 'email', 'phone', 'both'].includes(result.filter) &&
       ['evidence', 'compare'].includes(result.view)
     )
       return result as { filter: Filter; view: View }
@@ -93,7 +100,13 @@ export function assistantRoutes(app: FastifyInstance) {
       const named = scoped.filter((row) => prompt.toLowerCase().includes(row.name.toLowerCase()))
       const selected = named.length ? named : scoped
       const rows = selected.filter((row) =>
-        plan.filter === 'email' ? row.email : plan.filter === 'phone' ? row.phone : true,
+        plan.filter === 'both'
+          ? row.email && row.phone
+          : plan.filter === 'email'
+            ? row.email
+            : plan.filter === 'phone'
+              ? row.phone
+              : true,
       )
       return { message: rows.length + ' matching businesses in this view.', rows: rows.slice(0, 8) }
     } finally {

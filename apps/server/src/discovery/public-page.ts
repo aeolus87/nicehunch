@@ -4,7 +4,7 @@ import { isIP } from 'node:net'
 import { get } from 'node:https'
 import ipaddr from 'ipaddr.js'
 
-export const agent = 'BriefavaneResearch/0.1'
+export const agent = 'NiceHunchResearch/0.1'
 export const maxBytes = 1_500_000
 export function publicUrl(raw: string, base?: URL) {
   const url = new URL(raw, base)
@@ -22,7 +22,11 @@ export function publicUrl(raw: string, base?: URL) {
   url.hash = ''
   return url
 }
-export async function limited(response: Response, limit: number) {
+export async function limited(
+  response: Response,
+  limit: number,
+  encoding: BufferEncoding = 'utf8',
+) {
   if (!response.body) throw Error('Empty response')
   const parts: Uint8Array[] = []
   let bytes = 0
@@ -31,7 +35,7 @@ export async function limited(response: Response, limit: number) {
     if (bytes > limit) throw Error('Response too large')
     parts.push(part)
   }
-  return Buffer.concat(parts).toString('utf8')
+  return Buffer.concat(parts).toString(encoding)
 }
 type Page = { status: number; type: string; body: string; location?: string }
 export type ReadPage = (url: URL, signal: AbortSignal) => Promise<Page>
@@ -45,7 +49,15 @@ export const readPage: ReadPage = async (input, signal) => {
       status: res.status,
       type: res.headers.get('content-type') ?? '',
       location: res.headers.get('location') ?? undefined,
-      body: res.ok ? await limited(res, maxBytes) : '',
+      body: res.ok
+        ? await limited(
+            res,
+            maxBytes,
+            res.headers.get('content-type')?.toLowerCase().includes('application/pdf')
+              ? 'latin1'
+              : 'utf8',
+          )
+        : '',
     }
   }
   const answers = await lookup(url.hostname, { all: true, family: 4 })
@@ -76,7 +88,11 @@ export const readPage: ReadPage = async (input, signal) => {
             status: res.statusCode ?? 0,
             type: res.headers['content-type'] ?? '',
             location: res.headers.location,
-            body: Buffer.concat(parts).toString('utf8'),
+            body: Buffer.concat(parts).toString(
+              res.headers['content-type']?.toLowerCase().includes('application/pdf')
+                ? 'latin1'
+                : 'utf8',
+            ),
           }),
         )
       },

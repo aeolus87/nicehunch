@@ -1,0 +1,68 @@
+{
+  "release": "2026-11-18.0",
+  "attribution": "Overture Maps Foundation · Meta · CDLA-Permissive-2.0",
+  "license": "https://cdla.dev/permissive-2-0/",
+  "dentalRecords": 2474,
+  "candidates": [
+    {
+      "id": "e8a7c9f5-6fa8-4a6b-afd1-853ba3de5cbf",
+      "name": "Austin Nguyen Dental Surgery",
+      "phones": [
+        "+61295212265"
+      ],
+      "email": "winningdentalcare@gmail.com",
+      "suburb": "Sydney",
+      "street": "Unit 46/40-44 Belmont St",
+      "url": "https://www.instagram.com/winningdentalau/",
+      "source": "https://www.facebook.com/884425298085728"
+    },
+    {
+      "id": "a3fb349a-e896-48a3-8c26-93a2c9fb4a22",
+      "name": "Midway Dental Clinic",
+      "phones": [
+        "+61297058558"
+      ],
+      "email": "dentist@midwaydentalclinic.com.au",
+      "suburb": "Sydney",
+      "street": "26 Henry St",
+      "url": "https://www.instagram.com/midway.dental.clinic/",
+      "source": "https://www.facebook.com/741975499194063"
+    },
+    {
+      "id": "572f252a-5615-4d9a-9a42-c0c376da4a07",
+      "name": "Midway Dental Clinic Ryde",
+      "phones": [
+        "+61298784363"
+      ],
+      "email": "dentist@midwaydentalclinic.com.au",
+      "suburb": "Sydney",
+      "street": "Midway Shopping Centre, Shop G8/117 North Rd",
+      "url": "https://www.instagram.com/midwaydentalclinicryde/",
+      "source": "https://www.facebook.com/391835740868012"
+    },
+    {
+      "id": "591fe89d-1f4b-401f-a142-bca5d354732a",
+      "name": "Dental Lounge Double Bay",
+      "phones": [
+        "+61293633433"
+      ],
+      "email": "doublebay@dentallounge.com.au",
+      "suburb": "Sydney",
+      "street": "Shop 1-3, 9/11 Knox St",
+      "url": "https://www.instagram.com/dentalloungesydney/",
+      "source": "https://www.facebook.com/136260566525592"
+    },
+    {
+      "id": "4bf928a1-2d7f-465e-b237-8a899588f103",
+      "name": "Crest Dental Studio",
+      "phones": [
+        "+61280908888"
+      ],
+      "email": "reception@crestdentalstudio.com.au",
+      "suburb": "Sydney",
+      "street": "Thornleigh Marketplace, Shop 7C/2-12 The Comenarra Pkwy",
+      "url": "https://www.instagram.com/crestdentalstudio/",
+      "source": "https://www.facebook.com/907346909131089"
+    }
+  ]
+}

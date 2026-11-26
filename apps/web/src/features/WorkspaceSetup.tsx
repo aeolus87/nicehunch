@@ -1,9 +1,12 @@
+import { isWatchBrief } from './DirectoryWatches'
+import { Select } from '../components/Controls'
 import { useState } from 'react'
 import { blankGoal, goalTypes, goalSearch, type Goal } from '@briefavane/core'
 import { api } from './api'
 import './workspace-setup.css'
 
 type Props = {
+  onWatch: (brief: string) => void
   saved?: Goal
   initial: string
   onClose: () => void
@@ -11,7 +14,15 @@ type Props = {
   onSearch: (query: string, mode: 'live' | 'catalog') => void
   busy: boolean
 }
-export function WorkspaceSetup({ saved, initial, onClose, onSaved, onSearch, busy }: Props) {
+export function WorkspaceSetup({
+  saved,
+  initial,
+  onClose,
+  onSaved,
+  onSearch,
+  busy,
+  onWatch,
+}: Props) {
   const [goal, setGoal] = useState<Goal>(
     initial ? { ...blankGoal, brief: initial } : (saved ?? { ...blankGoal }),
   )
@@ -36,13 +47,16 @@ export function WorkspaceSetup({ saved, initial, onClose, onSaved, onSearch, bus
     }
   }
   function parse() {
+    if (isWatchBrief(goal.brief)) {
+      onWatch(goal.brief)
+      return
+    }
     void action(async () => {
       const result = await api<{ goal: Goal; parser: string }>('onboarding/interpret', 'POST', {
         brief: goal.brief,
       })
       setGoal(result.goal)
       setReview(true)
-      if (result.parser === 'local') setMessage('Local draft. Review the fields below.')
     })
   }
   return (
@@ -119,42 +133,51 @@ export function WorkspaceSetup({ saved, initial, onClose, onSaved, onSearch, bus
                   ))}
                 </div>
               )}
-              <div className="setup-fields">
-                {(
-                  [
-                    ['target', 'Organizations to find'],
-                    ['market', 'Target market'],
-                    ['offer', 'Your service or project'],
-                    ['preferences', 'Preferences and requirements'],
-                  ] as const
-                ).map(([k, label]) => (
-                  <label key={k}>
-                    {label}
-                    <input
-                      maxLength={200}
-                      value={goal[k]}
-                      onChange={(e) => change(k, e.target.value)}
-                    />
+              {Boolean(goal.target || goal.market) && (
+                <p>{[goal.target, goal.market].filter(Boolean).join(' · ')}</p>
+              )}
+              <details className="goal-details">
+                <summary>Edit search details</summary>
+                <div className="setup-fields">
+                  {(
+                    [
+                      ['target', 'Organizations to find'],
+                      ['market', 'Target market'],
+                      ['offer', 'Your service or project'],
+                      ['preferences', 'Preferences and requirements'],
+                    ] as const
+                  ).map(([k, label]) => (
+                    <label key={k}>
+                      {label}
+                      <input
+                        maxLength={200}
+                        value={goal[k]}
+                        onChange={(e) => change(k, e.target.value)}
+                      />
+                    </label>
+                  ))}
+                  <label>
+                    Contact needed
+                    <Select
+                      aria-label="Contact needed"
+                      value={goal.contact}
+                      onValueChange={(value) => change('contact', value as Goal['contact'])}
+                    >
+                      {['Any', 'Email', 'Phone'].map((v) => (
+                        <option key={v}>{v}</option>
+                      ))}
+                    </Select>
                   </label>
-                ))}
-                <label>
-                  Contact needed
-                  <select
-                    value={goal.contact}
-                    onChange={(e) => change('contact', e.target.value as Goal['contact'])}
-                  >
-                    {['Any', 'Email', 'Phone'].map((v) => (
-                      <option key={v}>{v}</option>
-                    ))}
-                  </select>
-                </label>
-              </div>
+                </div>
+              </details>
               <p className="setup-coverage">
                 {search
                   ? (search.mode === 'live' ? 'Live search' : 'Saved catalog') +
                     ' · ' +
                     search.query
-                  : 'Discovery is unavailable for these criteria. You can save this goal.'}
+                  : goal.kind
+                    ? 'Save this brief as your workspace goal.'
+                    : ''}
               </p>
               <div className="setup-actions">
                 <button

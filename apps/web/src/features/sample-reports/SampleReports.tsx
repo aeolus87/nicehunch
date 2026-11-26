@@ -44,9 +44,9 @@ function exportCsv() {
 }
 function Scope({ value }: { value: string }) {
   return (
-    <select aria-label={value} title="Scope of this sample report">
-      <option>{value}</option>
-    </select>
+    <span className="sample-scope" title="Scope of this sample report">
+      {value}
+    </span>
   )
 }
 export function SampleReports({ overview, go }: { overview: boolean; go: (s: string) => void }) {
@@ -65,7 +65,12 @@ export function SampleReports({ overview, go }: { overview: boolean; go: (s: str
       {!overview && (
         <div className="sample-tabs">
           {tabs.map((t) => (
-            <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+            <button
+              key={t}
+              aria-pressed={tab === t}
+              className={tab === t ? 'on' : ''}
+              onClick={() => setTab(t)}
+            >
               {t}
             </button>
           ))}

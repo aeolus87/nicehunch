@@ -23,6 +23,7 @@ try {
   }
   await page.getByRole('button', { name: 'Sponsors', exact: true }).click()
   await page.getByRole('button', { name: 'Both', exact: true }).click()
+  await page.getByText('Edit search details', { exact: true }).click()
   await page.getByLabel('Target market').fill('Cebu')
   await page.getByRole('button', { name: 'Save workspace goal' }).click()
   await page.getByText('Workspace goal saved.').waitFor()

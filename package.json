@@ -16,7 +16,8 @@
     "test:e2e": "pnpm exec playwright test",
     "test:all": "pnpm test && pnpm test:e2e",
     "clean": "turbo daemon stop 2>/dev/null || true; rm -rf .turbo && pnpm -r exec -- sh -c 'rm -rf dist'",
-    "clean:all": "turbo daemon stop 2>/dev/null || true; rm -rf .turbo node_modules && pnpm -r exec -- sh -c 'rm -rf dist node_modules'"
+    "clean:all": "turbo daemon stop 2>/dev/null || true; rm -rf .turbo node_modules && pnpm -r exec -- sh -c 'rm -rf dist node_modules'",
+    "bench:features": "node --test tests/benchmarks/treg/people-export.test.mjs && node tests/benchmarks/treg/run.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

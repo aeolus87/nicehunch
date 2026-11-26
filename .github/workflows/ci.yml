@@ -39,6 +39,9 @@ jobs:
 
       - run: pnpm test
 
+      - name: Benchmark NiceHunch lead features
+        run: pnpm bench:features
+
       - run: pnpm exec playwright install chromium --with-deps
 
       - run: pnpm test:e2e
@@ -51,3 +54,4 @@ jobs:
           node tests/briefavane-api.mjs
           node tests/briefavane-smoke.mjs
           node tests/workspace-setup.mjs
+          node tests/release-restore.mjs

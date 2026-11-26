@@ -61,7 +61,7 @@
 }
 .goal-types [aria-pressed='true'] {
   background: #dbf7e9;
-  border-color: #07865e;
+  font-weight: 650;
 }
 .setup-fields {
   display: grid;
@@ -93,4 +93,27 @@
   .setup-fields {
     grid-template-columns: 1fr;
   }
+}
+.goal-details > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.account-card {
+  max-width: 420px;
+  padding: 24px;
+}
+.account-card form {
+  display: grid;
+  gap: 14px;
+  margin: 18px 0;
+}
+.account-card h1 {
+  margin: 12px 0;
+}
+.account-card .toolbar {
+  flex-wrap: wrap;
+}
+.account-card input {
+  min-height: 40px;
 }

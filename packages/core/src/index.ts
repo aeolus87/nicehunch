@@ -4,7 +4,7 @@ export type AppMeta = {
 }
 
 export const appMeta: AppMeta = {
-  name: 'briefavane',
+  name: 'NiceHunch',
   version: '0.0.1',
 }
 
@@ -13,3 +13,7 @@ export type HealthResponse = {
   timestamp: string
 }
 export * from './goal.js'
+export * from './social.js'
+export * from './email.js'
+export * from './watchlist.js'
+export * from './clinic-brief.js'

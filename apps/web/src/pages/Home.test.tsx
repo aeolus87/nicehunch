@@ -13,7 +13,7 @@ vi.mock('@/utils/axios.instance', () => ({
 describe('Home', () => {
   it('renders title and blurb and shows API ok when health succeeds', async () => {
     render(<Home />)
-    expect(screen.getAllByTestId('home-title')[0].textContent).toBe('briefavane')
+    expect(screen.getAllByTestId('home-title')[0].textContent).toBe('NiceHunch')
     expect(screen.getAllByTestId('home-blurb')[0]).toBeTruthy()
     await waitFor(() => {
       const lines = screen.getAllByTestId('home-api-health')

@@ -25,7 +25,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   prettier,
   {
-    files: ['tests/*.mjs'],
+    files: ['tests/*.mjs', 'ops/*.mjs'],
     languageOptions: {
       globals: {
         process: 'readonly',

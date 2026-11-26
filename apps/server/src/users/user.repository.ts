@@ -36,3 +36,22 @@ export function lookupGrant(tokenHash: string) {
 export function revokeGrant(workspace: string, client: string) {
   db.prepare('DELETE FROM grants WHERE workspace=? AND client=?').run(workspace, client)
 }
+
+db.exec(
+  'CREATE TABLE IF NOT EXISTS email_connections (workspace TEXT PRIMARY KEY, provider TEXT NOT NULL, credential BLOB NOT NULL)',
+)
+export function emailConnection(workspace: string) {
+  const row = db.prepare('SELECT provider FROM email_connections WHERE workspace=?').get(workspace)
+  return row ? String(row.provider) : null
+}
+export function storeEmailConnection(workspace: string, provider: string, credential: Buffer) {
+  db.prepare(
+    'INSERT INTO email_connections VALUES (?,?,?) ON CONFLICT(workspace) DO UPDATE SET provider=excluded.provider,credential=excluded.credential',
+  ).run(workspace, provider, credential)
+}
+export function disconnectEmail(workspace: string) {
+  db.prepare('DELETE FROM email_connections WHERE workspace=?').run(workspace)
+}
+
+// Scheduling and the shortlist commit share the same SQLite transaction.
+export const workspaceDatabase = db
